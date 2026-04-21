@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // MVP: open access for classroom demos. Lock down before production
+    // (auth + validate fields + host-only writes via Cloud Functions).
+    match /rooms/{pin} {
+      allow read, write: if true;
+    }
+  }
+}

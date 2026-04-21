@@ -1,0 +1,14 @@
+1) Flutter SDK o‘rnating (https://docs.flutter.dev/get-started/install).
+2) Loyha ildizida: chmod +x tool/bootstrap.sh && ./tool/bootstrap.sh
+   Bu `flutter create .` bilan android/ios papkalarini yaratadi va `flutter pub get` ni ishga tushiradi.
+3) Firebase: `dart pub global activate flutterfire_cli` keyin `flutterfire configure`
+   (yangi `lib/firebase_options.dart` va `google-services.json` / `GoogleService-Info.plist` chiqadi).
+4) Firebase konsolida Firestore yoqing va ildizdagi `firestore.rules` ni deploy qiling.
+5) `flutter run` (ikki qurilmada: biri boshlovchi, biri o‘yinchi).
+
+6) Xcode o‘rnatilgandan keyin ilova ochilmasa / Simulator ko‘rinmasa:
+   - Terminalda parol bilan bir marta (to‘liq Xcode faol bo‘lsin):
+     sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+     sudo xcodebuild -runFirstLaunch
+   - Keyin: `open -a Simulator` va loyiha ildizida `cd ios && pod install && cd ..`
+   - `flutter devices` ro‘yxatida iPhone paydo bo‘lishi kerak; `flutter run` da uni tanlang.
